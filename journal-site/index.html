@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ژورنال کیا</title>
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ژورنال کیا">
+<meta name="theme-color" content="#0b0c0f">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--bg:#0b0c0f;--card:#14161b;--card2:#1a1d24;--line:#272b34;--txt:#ece8de;--mut:#9a968a;--gold:#c9a45c;--gold2:#e0c07a;--up:#5f9f7c;--dn:#c0605a;--bd:#8f8a7c}
+@media (prefers-color-scheme:light){:root{--bg:#f6f3ec;--card:#fffdf8;--card2:#f1ede3;--line:#ddd6c6;--txt:#1d1b16;--mut:#6d675a;--gold:#8a6a22;--gold2:#7a5c18;--up:#2f7a54;--dn:#b03a32;--bd:#6d675a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.65 -apple-system,"Segoe UI",Tahoma,Vazirmatn,sans-serif}
+body{padding:calc(10px + env(safe-area-inset-top)) 14px calc(78px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+h1{font-size:18px;margin:4px 0 2px;color:var(--gold2)}h1 small{color:var(--mut);font-weight:400;font-size:12px;margin-inline-start:8px}
+h2{font-size:14px;margin:0 0 8px;color:var(--gold2);display:flex;justify-content:space-between;align-items:center;gap:8px}h2 span{color:var(--mut);font-weight:400;font-size:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+input,select,textarea,button{font:inherit;color:var(--txt);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-height:40px}
+input,select,textarea{width:100%;font-size:16px}textarea{min-height:64px;resize:vertical}
+button{cursor:pointer;width:auto}button:active{transform:scale(.97)}button.pri{border-color:var(--gold);color:var(--gold2)}button.dang{border-color:var(--dn);color:var(--dn)}
+button:disabled{opacity:.4}
+label.ck{display:flex;gap:8px;align-items:center;margin:6px 0}label.ck input{width:auto;min-height:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}.row>input,.row>select{flex:1;min-width:90px}
+.seg{display:flex;gap:6px}.seg button{flex:1}.seg button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,164,92,.12)}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;border:1px solid var(--line);font-size:12px;margin:2px;background:var(--card2)}
+.chip.win{color:var(--up);border-color:var(--up)}.chip.loss{color:var(--dn);border-color:var(--dn)}.chip.rule{color:var(--gold2);border-color:var(--gold)}
+button.chip{min-height:30px;cursor:pointer}button.chip.on{border-color:var(--gold);color:var(--gold2)}
+.note{font-size:12px;color:var(--mut);margin:6px 0}.empty{color:var(--mut);text-align:center;padding:14px 4px;font-size:13px}
+.warn{border:1px solid var(--dn);background:rgba(192,96,90,.10);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13px}
+.good{border:1px solid var(--up);background:rgba(95,159,124,.10);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:13px}
+.je{border-top:1px solid var(--line);padding:10px 0}.je:first-child{border-top:0}.je .meta{font-size:12px;color:var(--mut)}
+.je img{max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.pair figure{margin:0}.pair .ph{border:1px dashed var(--line);border-radius:10px;padding:14px 4px;text-align:center;color:var(--mut);font-size:12px;cursor:pointer}
+.pair figcaption{font-size:11px;color:var(--mut)}
+details summary{cursor:pointer;color:var(--gold2);font-size:13px;padding:4px 0}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}.stat>div{background:var(--card2);border-radius:10px;padding:8px;text-align:center}.stat b{display:block;font-size:17px}.stat small{color:var(--mut);font-size:11px}
+.up{color:var(--up)}.dn{color:var(--dn)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:11px;padding:4px 0;min-height:48px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--gold2)}
+.pg{display:none}.pg.on{display:block}
+.calg{display:grid;grid-template-columns:repeat(7,1fr) 64px;gap:4px;direction:rtl}.calg .h{font-size:11px;color:var(--mut);text-align:center}
+.calg .d{background:var(--card2);border-radius:8px;min-height:50px;padding:3px;font-size:11px;text-align:center;cursor:pointer;border:1px solid transparent}
+.calg .d.empty{background:none;cursor:default}.calg .d.win{background:rgba(95,159,124,.22)}.calg .d.loss{background:rgba(192,96,90,.22)}.calg .d.be,.calg .d.skip{background:rgba(154,150,138,.16)}
+.calg .d.sel{border-color:var(--gold)}.calg .d .n{display:block;color:var(--mut)}.calg .d b{display:block;font-size:12px}
+.calg .w{font-size:11px;text-align:center;color:var(--mut);align-self:center}.calg .w b{display:block;color:var(--txt)}
+#big{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:20;align-items:center;justify-content:center;padding:10px}#big.on{display:flex}#big img{max-width:100%;max-height:100%;border-radius:8px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom));background:var(--card2);border:1px solid var(--gold);padding:8px 14px;border-radius:99px;font-size:13px;z-index:30;display:none}
+@media (max-width:380px){body{padding-inline:10px}.calg{gap:3px}}
+</style>
+</head>
+<body>
+<h1>📓 ژورنال کیا <small id="env"></small></h1>
+<div id="bn"></div>
+
+<div class="pg on" id="pj">
+ <div class="card"><h2>ثبت معامله <span id="jctx"></span></h2>
+  <div class="row"><input id="j_sym" value="XAUUSD" maxlength="12" style="max-width:130px" autocapitalize="characters"><div class="seg" id="j_dir" style="flex:1"><button data-v="Long">Long ▲</button><button data-v="Short">Short ▼</button></div></div>
+  <div id="j_chips"></div>
+  <input id="j_setup" placeholder="ستاپ (مثلاً Sweep + FVG)" maxlength="80">
+  <div class="row"><select id="j_res"><option value="open">هنوز باز است</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سربه‌سر</option><option value="skip">وارد نشدم (اسکیپ آگاهانه)</option></select><input id="j_r" placeholder="نتیجه به R (اختیاری)" inputmode="decimal" dir="ltr"></div>
+  <label class="ck"><input type="checkbox" id="j_rules"> این تصمیم کاملاً طبق قوانین خودم بود</label>
+  <div class="note">اگر خطایی بود، علتش:</div><div id="j_err"></div>
+  <textarea id="j_note" placeholder="چه کردی و چرا؟ چه حسی داشتی؟" maxlength="1500"></textarea>
+  <textarea id="j_lesson" placeholder="بعد از معامله: چه دیدم؟ دفعه‌ی بعد چه کنم؟" maxlength="1500"></textarea>
+  <div class="pair"><div class="ph" id="d1">📷 عکس قبل از ورود</div><div class="ph" id="d2">📷 عکس بعد از تمام شدن</div></div>
+  <div id="pv" class="pair"></div>
+  <div class="row" style="margin-top:10px"><button class="pri" id="jsave">ذخیره در ژورنال</button><span id="jmsg" class="note"></span></div>
+ </div>
+ <div class="card"><h2>امروز</h2><div id="today"></div></div>
+ <div class="card"><h2>آخرین ثبت‌ها</h2><div id="jl"></div></div>
+</div>
+
+<div class="pg" id="pr">
+ <div class="card"><h2>👤 پروفایل <span id="pf_sub"></span></h2><div id="pf"></div></div>
+ <div class="card"><h2>🔎 همه‌ی معاملات <span id="al_n"></span></h2>
+  <input id="f_q" placeholder="جستجو در توضیح، ستاپ و درس…">
+  <div class="row"><select id="f_res"><option value="">همه‌ی نتیجه‌ها</option><option value="win">برد</option><option value="loss">باخت</option><option value="be">سربه‌سر</option><option value="open">باز</option><option value="skip">اسکیپ</option></select>
+  <select id="f_rules"><option value="">قوانین: همه</option><option value="1">طبق قوانین</option><option value="0">خارج از قوانین</option></select></div>
+  <div class="row"><select id="f_set"><option value="">همه‌ی ستاپ‌ها</option></select><select id="f_err"><option value="">همه‌ی خطاها</option></select></div>
+  <div class="row"><input type="date" id="f_from"><input type="date" id="f_to"><select id="f_sort"><option value="new">جدیدترین</option><option value="old">قدیمی‌ترین</option></select></div>
+  <div id="al"></div><div class="row"><button id="al_more" style="display:none">نمایش بیشتر</button><button id="f_clr">پاک‌کردن فیلتر</button></div>
+ </div>
+</div>
+
+<div class="pg" id="pc">
+ <div class="card"><h2>📋 مرور هفتگی</h2>
+  <div class="row" style="justify-content:space-between"><button id="wk_next">◀ هفته‌ی بعد</button><b id="wk_m" style="font-size:13px"></b><button id="wk_prev">هفته‌ی قبل ▶</button></div>
+  <div id="wk_b"></div>
+  <div class="note">فقط شمارش و الگوی همین ژورنال است. با کمتر از ۵ معامله چیزی نمی‌گویم؛ نتیجه‌ی یک هفته معیار توانایی نیست. هفته از دوشنبه شروع می‌شود (وقت تهران).</div></div>
+ <div class="card"><h2>📅 تقویم معاملات</h2>
+  <div class="row" style="justify-content:space-between"><button id="cal_next">◀ ماه بعد</button><b id="cal_m" style="font-size:13px"></b><button id="cal_prev">ماه قبل ▶</button></div>
+  <div id="cal_stat"></div><div id="cal_g" class="calg"></div><div class="note" id="cal_note"></div></div>
+ <div class="card" id="cal_dayc" style="display:none"><h2 id="cal_dh"></h2><div id="cal_day"></div></div>
+</div>
+
+<div class="pg" id="pb">
+ <div class="card"><h2>💾 پشتیبان و انتقال <span id="bk_sub"></span></h2>
+  <div class="note" style="margin-top:0">داده‌ها فقط روی همین دستگاه و داخل همین مرورگر می‌مانند و هیچ‌جا فرستاده نمی‌شوند. اگر مرورگر پاک شود یا گوشی عوض شود، فقط پشتیبان نجاتت می‌دهد. هفته‌ای یک بار پشتیبان بگیر.</div>
+  <div class="row"><button class="pri" id="bk_full">پشتیبان کامل (با عکس)</button><button id="bk_txt">کپی متن (بدون عکس)</button><button id="bk_csv">خروجی CSV (اکسل)</button></div>
+  <div class="row"><button id="bk_imp">وارد کردن پشتیبان…</button><input type="file" id="bk_file" accept=".json,application/json" style="display:none"></div>
+  <div id="bk_msg" class="note"></div>
+  <div id="bk_auto"></div>
+ </div>
+ <div class="card"><h2>ℹ️ راهنما</h2>
+  <div class="note" style="line-height:1.9;margin:0">
+  • آیفون: در Safari این صفحه را باز کن، Share ▸ Add to Home Screen. از آن به بعد فقط با آیکن صفحه‌ی اصلی کار کن؛ حافظه‌ی آیکن جدا از حافظه‌ی Safari است.<br>
+  • انتقال بین لپ‌تاپ و گوشی: از یکی «پشتیبان کامل» بگیر و در دیگری «وارد کردن» بزن. هم‌پوشانی‌ها با شناسه ادغام می‌شوند و چیزی دوبار ثبت نمی‌شود.<br>
+  • فایل پشتیبان ژورنال نسخه‌ی مک هم وارد می‌شود (متن‌ها؛ عکس‌های آن نسخه منتقل نمی‌شوند).<br>
+  • ساعت‌ها به وقت تهران است. سشن و کیل‌زون «برداشت رایج» و فقط برچسب زمینه‌اند، نه سیگنال.<br>
+  • این ابزار آینه‌ی رفتار توست؛ معیار توانایی یا توصیه‌ی مالی نیست.</div></div>
+</div>
+
+<nav>
+ <button data-p="j" class="on"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg>ثبت</button>
+ <button data-p="r"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/></svg>آرشیو</button>
+ <button data-p="c"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>تقویم</button>
+ <button data-p="b"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>پشتیبان</button>
+</nav>
+<div id="big"><img id="bigimg" alt=""></div>
+<div id="toast"></div>
+<input type="file" id="imgin" accept="image/*" style="display:none">
+<script src="app.js"></script>
+</body>
+</html>
